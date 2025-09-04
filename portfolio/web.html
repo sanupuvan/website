@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Font Awesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Nurse Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    header {
+      background: #1E64D6;
+      padding: 10px 20px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 20px;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+      .btn {
+      background: orange;
+      padding: 8px 12px;
+      border-radius: 5px;
+      color: white;
+    }
+    .btn:hover {
+      background: darkorange;
+    }
+
+    /* Section styling */
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+    #home {
+      background: #F4F8FF;
+      background-image: url(im.webp);
+      background-size: cover;
+      height: 90vh;  
+    }
+    #home h1 {
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 200px;}
+    #home h2 {
+      font-size: 50px;
+      font-weight: bold;
+      margin-bottom: 200px;
+    }
+    #home p {
+      font-size: 16px;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+    .home-img{
+      border-radius: 50%;
+    }
+    .home-img img{
+      position: relative;
+      width: 32vw;
+      border: radius 50%; 
+      box-shadow: 0 0 25px var(--main-color);
+      cursor: pointer;
+    }
+    .home-img img:hover{
+      transform: scale(1.01);
+      filter: drop-shadow(0 0 25px var(--main-color));
+    }
+    
+    .buttons {
+      margin-top: 20px;
+    }
+    .buttons a {
+      display: inline-block;
+      padding: 10px 15px;
+      margin: 5px;
+      border-radius: 5px;
+      color: white;
+      text-decoration: none;
+    }
+    .blue-btn {
+      background: #1E64D6;
+    }
+    .green-btn {
+      background: #28a745;
+    }
+    /* About Section */
+#about {
+  background: linear-gradient(to right, #eef5ff, #e3f2fd);
+  background-image: url(image3.webp);
+   background-size: cover;
+  padding: 60px 20px;
+  text-align: center;
+}
+#about h1 {
+  font-size: 28px;
+  color: #1E64D6;
+  margin-bottom: 10px;
+}
+#about h2 {
+  font-size: 28px;
+  color: #1E64D6;
+  margin-bottom: 10px;
+}
+
+#about .subtitle {
+  font-size: 16px;
+  color: #000000de;
+  margin-bottom: 40px;
+}
+
+.about-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.about-cards .card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  width: 280px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.about-cards .card:hover {
+  transform: translateY(-5px);
+}
+
+.about-cards .icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.about-cards h3 {
+  color: #1E64D6;
+  margin-bottom: 10px;
+}
+/* Services Section */
+#services {
+  background: linear-gradient(to right, #f9fcff, #eef7ff);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+#services h2 {
+  font-size: 30px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+#services h2 .highlight {
+  color: #1E64D6;  /* Blue highlight */
+}
+
+#services .subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.services-intro {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.services-intro h3 {
+  font-size: 22px;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.services-intro p {
+  font-size: 16px;
+  color: #444;
+}
+/* Service Cards */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 40px;
+  padding: 0 20px;
+}
+
+.service-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.service-card .icon {
+  font-size: 40px;
+  margin-bottom: 15px;
+  background: linear-gradient(45deg, #1E64D6, #37d5d6);
+  
+  -webkit-text-fill-color: transparent;
+}
+
+.service-card h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #222;
+}
+
+.service-card p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+}
+ /* Consultation Form Section */
+.consultation {
+  background: #f9f9f9;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.consultation h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.consultation .subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* Form Styles */
+.consultation-form {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #1E64D6;
+  outline: none;
+}
+
+/* Submit Button */
+.btn-submit {
+  background: linear-gradient(135deg, #1E64D6, #37d5d6);
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #155ab6, #2db5b5);
+}
+
+/* Emergency Section */
+.emergency {
+  background: linear-gradient(135deg, #ff4d4d, #ff9999);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 12px;
+  margin: 50px auto;
+  max-width: 700px;
+}
+
+.emergency h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.emergency .subtitle {
+  font-size: 16px;
+  margin-bottom: 25px;
+  color: #fff;
+}
+
+/* Emergency Button */
+.btn-emergency {
+  display: inline-block;
+  background: white;
+  color: #d60000;
+  font-weight: bold;
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.btn-emergency:hover {
+  background: #f2f2f2;
+  color: #b30000;
+}
+/* Privacy Section */
+.privacy {
+  padding: 60px 20px;
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.privacy h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.privacy .subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* Privacy Cards */
+.privacy-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.privacy-card {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.privacy-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.privacy-card h4 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #222;
+}
+
+.privacy-card p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Reuse Circle Icon Style */
+.privacy-card .icon-circle {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: white;
+  background: linear-gradient(135deg, #1E64D6, #37d5d6);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+
+
+
+    /* Other sections */
+    #about, #services, #privacy, #contact {
+      background: #fff;
+    }
+    h2 {
+      color: #1E64D6;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: #1E64D6;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      header {
+        flex-direction: column;
+        
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>👩🏻‍⚕️ Mobile Nursing</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn">Book Service</a>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section class="home" id="home">
+    
+    <h2>Professional Mobile Nursing Services</h2>
+    <p>Bringing quality healthcare directly to your home with compassionate, professional nursing care from licensed healthcare professionals.</p>
+
+    <div class="buttons">
+      <a href="#contact" class="blue-btn">Book Service Now →</a>
+      <a href="#services" class="green-btn">View Services</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+<section id="about">
+  <h1>About MobileNurse</h1>
+  <p class="subtitle">
+    Dedicated to bringing professional, compassionate healthcare directly to your home with the highest standards of nursing excellence and patient care.
+    </p>
+  <h2>Our Core Values</h2>
+  <p class="subtitle">
+    The principles that guide everything we do in delivering exceptional home healthcare
+  </p>
+
+  <div class="about-cards">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="icon">💙</div>
+      <h3>Compassionate Care</h3>
+      <p>
+        We believe every patient deserves care delivered with empathy,
+        dignity, and respect.
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="icon">🎖️</div>
+      <h3>Clinical Excellence</h3>
+      <p>
+        Our commitment to the highest standards of nursing practice and
+        patient safety.
+      </p>
+    </div>
+    <div class="card">
+      <div class="icon">👨‍👩‍👧‍👦</div>
+      <h3>Family-Centered</h3>
+      <p>
+        We work closely with patients and families to provide personalized
+        care plans.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⏰</div>
+      <h3>Reliable Service</h3>
+      <p>
+        Dependable, punctual service you can count on when you need it most.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- Services Section -->
+<section id="services">
+  <h2>
+    Our <span class="highlight">Nursing Services</span>
+  </h2>
+  <p class="subtitle">
+    Comprehensive mobile nursing services delivered by licensed professionals 
+    in the comfort and safety of your own home.
+  </p>
+
+  <div class="services-intro">
+    <h3>Professional Healthcare Services</h3>
+    <p>
+      From routine care to specialized procedures, we provide expert nursing 
+      services tailored to your needs.
+    </p>
+
+   <!-- Service Cards -->
+  <div class="service-cards">
+    <!-- Medication Administration Card -->
+    <div class="service-card">
+      <div class="icon-circle">
+        <i class="fas fa-pills"></i>
+      </div>
+      <h4>Medication Administration</h4>
+      <p>
+        Safe and accurate administration of prescribed medications, ensuring 
+        proper dosage and timing for patients.
+      </p>
+    </div>
+
+    <!-- Add More Cards -->
+    <div class="service-card">
+      <div class="icon-circle">
+        <i class="fas fa-procedures"></i>
+      </div>
+      <h4>Post-Surgical Care</h4>
+      <p>
+        Compassionate nursing support during recovery, including wound care, 
+        monitoring, and follow-up.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="icon-circle">
+        <i class="fas fa-heartbeat"></i>
+      </div>
+      <h4>Chronic Illness Support</h4>
+      <p>
+        Assistance with long-term care needs, helping patients manage 
+        conditions effectively at home.
+      </p>
+    </div>
+    <div class="service-card">
+      <div class="icon-circle">
+        <i class="fas fa-user-nurse"></i>
+      </div>
+      <h4>Elderly Care</h4>
+      <p>
+        Compassionate support for elderly patients to improve quality of life and independence.
+      </p>
+    </div>
+  </div>
+</section>
+
+  </div>
+</section>
+<!-- Privacy Section -->
+  <section id="privacy">
+    <h2>Privacy Policy</h2>
+    <p>Your personal health data and information are handled with strict confidentiality and professionalism. We follow all healthcare data protection standards.</p>
+  </section>
+  <!-- Privacy Policy Section -->
+<section id="privacy" class="privacy">
+  <h2>Our Privacy Principles</h2>
+  <p class="subtitle">
+    We value your trust. Our nursing services are built on a foundation of confidentiality, 
+    security, and transparency to protect your sensitive information.
+  </p>
+
+  <div class="privacy-cards">
+    <!-- Secure Data Storage -->
+    <div class="privacy-card">
+      <div class="icon-circle">
+        <i class="fas fa-database"></i>
+      </div>
+      <h4>Secure Data Storage</h4>
+      <p>
+        All patient information is safely stored using encrypted systems 
+        to ensure maximum protection.
+      </p>
+    </div>
+
+    <!-- Limited Access -->
+    <div class="privacy-card">
+      <div class="icon-circle">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h4>Limited Access</h4>
+      <p>
+        Only authorized healthcare professionals have access to patient records 
+        to maintain strict confidentiality.
+      </p>
+    </div>
+
+    <!-- Transparent Practices -->
+    <div class="privacy-card">
+      <div class="icon-circle">
+        <i class="fas fa-file-contract"></i>
+      </div>
+      <h4>Transparent Practices</h4>
+      <p>
+        We are open about how your data is collected, used, and safeguarded, 
+        ensuring your full awareness and consent.
+      </p>
+    </div>
+  </div>
+</section>
+
+ 
+  <!-- Consultation Form Section -->
+<section id="consultation" class="consultation">
+  <h2>Schedule a Consultation</h2>
+  <p class="subtitle">Fill out the form below and we’ll get in touch with you soon.</p>
+
+  <form class="consultation-form">
+    <!-- Full Name -->
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+    </div>
+
+    <!-- Phone Number -->
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    </div>
+
+    <!-- Service Needed -->
+    <div class="form-group">
+      <label for="service">Service Needed</label>
+      <select id="service" name="service" required>
+        <option value="" disabled selected>Select a service</option>
+        <option value="medication">Medication Administration</option>
+        <option value="post-surgical">Post-Surgical Care</option>
+        <option value="chronic-care">Chronic Illness Support</option>
+        <option value="elderly-care">Elderly Care</option>
+      </select>
+    </div>
+
+    <!-- Message -->
+    <div class="form-group">
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Write your message here..."></textarea>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn-submit">Send Message</button>
+  </form>
+</section>
+<!-- Emergency Service Section -->
+<section id="emergency" class="emergency">
+  <h2>🚑 Emergency Nursing Service</h2>
+  <p class="subtitle">
+    Immediate care available for urgent situations.  
+    If you need urgent medical support, please call our emergency line.
+  </p>
+
+  <a href="tel:+94112223344" class="btn-emergency">📞 Call Emergency Line</a>
+</section>
+ <!-- Contact Section -->
+  <section id="contact" class="contact">
+  <h2>Contact Me</h2>
+  <p class="subtitle">
+    Get in touch with us for inquiries, consultations, or support.  
+    We are here to help you 24/7.
+  </p>
+
+  <div class="contact-container">
+    <!-- Contact Information -->
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p><i class="fas fa-phone"></i> Phone: <a href="tel:+94112223344">+94 11 222 3344</a></p>
+      <p><i class="fas fa-envelope"></i> Email: <a href="mailto:info@nursingservices.com">info@nursingservices.com</a></p>
+      <p><i class="fas fa-map-marker-alt"></i> Location: Colombo, Sri Lanka</p>
+    </div>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Mobile Nurse Portfolio | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
